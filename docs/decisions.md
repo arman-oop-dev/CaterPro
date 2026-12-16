@@ -1,4 +1,4 @@
-# Decisions
+﻿# Decisions
 
 1. Market: Bangladesh, BDT, English UI for the MVP.
 2. Users: Roughly 500 users and 100 bookings/month at launch.
@@ -6,3 +6,15 @@
 4. Deadline: 23 December 2026.
 5. Skills: Frontend TypeScript, Next.js; Backend Express, MongoDB; Auth BetterAuth.
 6. Tech stack: Frontend TypeScript/Next.js; Backend Express/MongoDB; Auth BetterAuth (confirmed).
+7. Pricing: **Flat fixed price per package** (A). Guest count is captured for planning/capacity only and does not change price.
+8. MVP scope (C): fixed packages only; no custom-quote revision. MVP includes **optional deposit at confirmation** and **commission/payout tracking**. No real money transfer/payout engine.
+9. Cancellation/expiry (A): Customer may cancel while `Pending` or `Confirmed` (before event/work starts). Manager may reject `Pending` or cancel `Confirmed` with a reason. No refunds in MVP (payment is after completion; deposit is an exception recorded as collected but not refunded in-app). A `Pending` request auto-expires after 48 hours with no manager action.
+10. Onboarding gate (A): Admin must approve a Catering Manager account before the manager can publish packages or accept requests. Admin can suspend users/businesses.
+11. Payment (confirmed): **SSLCommerz sandbox** online payment. Customer pays online; manager verifies the payment before it is marked `Paid (Verified)`.
+12. Deposit vs flow (A, confirmed by user): Deposit is **optional per booking** (manager toggle, default off). Default flow matches brief: `Pending -> Confirmed -> In Progress -> Completed -> Paid (Verified)`. If deposit is required, customer pays the deposit while `Confirmed` (recorded as a verified deposit payment); booking remains `Confirmed`; the remaining balance is paid after `Completed`, then verified. No `Awaiting Deposit` booking state.
+13. Commission rule (A, confirmed by user): Admin sets a platform commission rate (default 10%, configurable). On manager-verified full payment, system records `gross_bdt`, `commission_bdt`, `manager_net_bdt = gross - commission` in integer minor units (poysha). Commission applies to total collected (deposit + final). Admin marks payout as `Unsettled`/`Settled` (tracking only; no actual transfer in MVP).
+14. UX branding (user 1B, 2026-12-17): branding will be provided by stakeholder. Until provided, `docs/06-ux.md` uses provisional CaterPro placeholder tokens (text wordmark, neutral base + green/orange food-friendly accent candidates, clean system/sans-serif typography). No logo asset assumed; replace when brand assets arrive.
+15. UX devices (user 2B, 2026-12-17): all roles are mobile-first and fully responsive (Customer, Manager, Admin). Primary breakpoints: 360px small mobile, 480px large mobile, 768px tablet, 1024px+ desktop.
+16. UX auth (user 3B, 2026-12-17): BetterAuth with email/password registration + login and Google sign-in/sign-up. Forgot/reset password included. Role is never self-assigned; newly registered users default to Customer. Catering Manager accounts require Admin approval before publish/accept actions (per SRS FR-02/Decision 10); registration may collect manager intent but account remains Pending Approval.
+17. UX language/locale (user 5A, 2026-12-17): English-only UI (`en`, BD formatting context). Currency shown as BDT with grouping (e.g., `BDT 1,500`); values stored/processed as integer poysha. BD date/time and phone/location input conventions.
+18. UX layout/scope (user 4, 2026-12-17): Adopt requested structure (responsive navbar/footer; Home, All Packages, Package Details, About, Contact, Login, Register, Booking Details, Customer/Manager/Admin dashboards, 404) as mobile-first layouts. Where the request conflicts with PRD/SRS, PRD/SRS is source of truth: fixed package price (no per-guest price), no quote/negotiation, PRD/SRS booking/payment states and transitions, deposit only when configured, manager verifies payment (no manual mark-paid), no refunds in MVP, no self-assigned Admin/Manager role. Conflicts recorded as open issues in `docs/06-ux.md`.
